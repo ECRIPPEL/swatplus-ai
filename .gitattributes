@@ -1,0 +1,3 @@
+# The I/O documentation comes from the web with LF line ends; its test pages keep
+# them on every checkout (a Windows checkout would turn them into CRLF).
+tests/retrieval/fixtures/** text eol=lf

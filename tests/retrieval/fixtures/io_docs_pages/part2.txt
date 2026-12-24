@@ -1,0 +1,127 @@
+> This is part 3 of 3 of the full documentation (pages 36–47 of 47).
+> The content is paginated: fetch every part to see all of it.
+> Previous part: https://swatplus.gitbook.io/io-docs/llms-full.txt/1
+> Page index: https://swatplus.gitbook.io/io-docs/llms.txt
+
+# "name".dtl
+
+These files contain the Decision Tables.
+
+The structure of the decision table files is different than that of most other SWAT+ input files. As usual, the first line is reserved for a title. The second line in the file specifies the total number of decision tables included in the file.&#x20;
+
+
+# obj
+
+Object type
+
+The object types for all possible condition variables are listed in the table below. &#x20;
+
+
+# obj\_num
+
+Object ID
+
+If *obj\_num* = 0, the condition will be checked for the current object of the type specified by [obj](/io-docs/introduction-1/decision-tables/lum.dtl/obj). If *obj\_num* > 0, the condition will be checked for the object with the specified ID (in the object's [connect](/io-docs/introduction-1/connectivity/hru.con) file) only.&#x20;
+
+Exception: prob\_unif where obj\_num is the first day of the period.&#x20;
+
+
+# obj
+
+Object type
+
+| Action           | Object type |
+| ---------------- | ----------- |
+| irrigate         | hru         |
+| irr\_demand      | hru         |
+| fertilize        | hru         |
+| fert\_future     | hru         |
+| manure\_demand   | hru         |
+| till             | hru         |
+| plant            | hru         |
+| harvest          | hru         |
+| kill             | hru         |
+| harvest\_kill    | hru         |
+
+
+# Connectivity
+
+Gravity-controlled flow is routed from one spatial object to the next using so-called connect files, which are available for the following objects:&#x20;
+
+| Object             | Connect file   |
+| ------------------ | -------------- |
+| HRU                | hru.con        |
+| HRU-lte            | hru-lte.con    |
+| Routing Unit       | rout\_unit.con |
+| Aquifer            | aquifer.con    |
+
+
+# 'object'.con
+
+This file defines the connectivity of spatial objects.
+
+| Field                                                            | Description                                             |   Type  |     Unit    | Default |     Range    |
+| ---------------------------------------------------------------- | ------------------------------------------------------- | :-----: | :---------: | :-----: | :----------: |
+
+
+# obj\_typ
+
+Type of the receiving object
+
+The table below lists the spatial objects that can be receiving objects and their respective character codes for specifying the type of receiving object. Recall, Export Coefficient, and Delivery Ratio objects cannot be receiving objects.
+
+| Spatial object | Code |
+| -------------- | ---- |
+| HRU            | hru  |
+| HRU-lte        | hlt  |
+| Routing Unit   | ru   |
+| Aquifer        | aqu  |
+
+
+# Calibration
+
+The soft calibration requires 10-12 simulations and is a simple, heuristic, one-at-a-time procedure. Each process has one or two parameters and each is looped through a couple of times. After the soft calibration is complete, the hard (daily gage) calibration should only require some adjustments of the peaks and recessions.
+
+Three files are needed for soft calibration of the water balance:&#x20;
+
+## codes.sft
+
+
+# codes.sft
+
+| Field       | Description                            | Type   |
+| ----------- | -------------------------------------- | ------ |
+| hyd\_hru    | HRU water balance soft calibration     | string |
+| hyd\_hrulte | HRU-lte water balance soft calibration | string |
+| plt         | Plant growth soft calibration          | string |
+| sed         | Land phase sediment soft calibration   | string |
+
+
+# Carbon
+
+Input files for setting up the carbon model using SWAT+
+
+The following input files are the minimum requirements to set up the carbon model using SWAT+
+
+
+[^1]: **what is this printing actually?**
+
+
+# carb\_coefs.cbn
+
+The carb\_coefs.cbn file enables adjustment of sensitive carbon balance parameters.  Also contains configuration settings supporting carbon balance simulation.  Applies when codes.bsn carbon = 1
+
+#### carbon diagnostics setting controlling hru\_cb output
+
+
+#### carbdb data structure coefficients controlling carbon transformation and flux
+
+
+#### org\_allo data structure coefficients controlling carbon dioxide emission
+
+
+# Output File Format
+
+There a some output files that the user can choose to print or not to print and some that can be printed at daily, monthly, yearly, and average annual time steps. This can be controlled in the [**print.prt**](/io-docs/introduction-1/simulation-settings/print.prt) file. In addition, selected output for individual spatial objects can be printed using the [**object.prt**](/io-docs/introduction-1/simulation-settings/obje
+
+&#x20;

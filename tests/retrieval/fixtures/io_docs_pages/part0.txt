@@ -1,0 +1,128 @@
+> This is part 1 of 3 of the full documentation (pages 1–18 of 47).
+> The content is paginated: fetch every part to see all of it.
+> Next part: https://swatplus.gitbook.io/io-docs/llms-full.txt/1
+> Page index: https://swatplus.gitbook.io/io-docs/llms.txt
+
+# Introduction to SWAT+
+
+Over the past 20 years, the Soil and Water Assessment Tool (SWAT) has become widely used across the globe. Various applications of the model have revealed limitations and identified model development needs. Numerous additions and modifications of the model and its individual components have made the code increasingly difficult to manage and maintain. In response to these issues and in order to face present and future
+
+
+# Calibration
+
+Seibert and McDonnell (2002) suggested the use of “hard” and “soft” data for multi-criteria model calibration. Hard data are defined as measured time series, typically at a point (e.g., streamflow, groundwater levels, or soil moisture) that is commonly used in regression-based calibration techniques. Soft data are defined as information on individual processes within a balance that may not be directly measured in the
+
+
+# Master File (file.cio)
+
+This file lists the names of all input files used in a simulation run. The files are grouped in different categories and there is one line for each category. The first column lists the names of the categories. The number of columns per line depends on the number of files in a category. Most files are required for all SWAT+ runs, i.e. they have to be listed in file.cio and the corresponding file has to be present in t
+
+
+# Simulation Settings
+
+There are three files that control the settings for a simulation run:
+
+* [**object.cnt**](/io-docs/introduction-1/simulation-settings/object.cnt) specifies the land area and the total area (including ponds and reservoirs) of the watershed and the counts of all spatial objects in a simulation,
+* [**time.sim**](/io-docs/introduction-1/simulation-settings/time.sim) controls the simulation time period and time step, and
+
+
+# time.sim
+
+This file controls the simulation time period and time step.
+
+| Field                                                                        | Description                      | Type    |
+| ---------------------------------------------------------------------------- | -------------------------------- | ------- |
+
+
+# day\_start
+
+Beginning day of the simulation
+
+SWAT+ is able to begin a simulation at any day of the year. This option can for example be useful, if the user wishes to simulate hydrological years instead of calendar years.
+
+{% hint style="info" %}
+If *day\_start* = 0, the model will start the simulation on January 1st.
+
+
+# Climate
+
+SWAT+ requires daily data for precipitation, maximum and minimum air temperature, solar radiation, relative humidity, and wind speed. The model can read in observed weather data or generate values using the weather generator. Climate data will be generated in two instances: when the user specifies that simulated weather data will be used or when there are missing values in the observed weather data. A Global Weather
+
+
+# weather-sta.cli
+
+This file lists the weather stations defined for a SWAT+ setup.
+
+
+# name (weather\_sta.cli)
+
+Name of the weather station
+
+The name of the weather station is a primary key referenced by [wst](/io-docs/introduction-1/connectivity/hru.con/wst) in [**'object'.con**](/io-docs/introduction-1/connectivity/hru.con).&#x20;
+
+
+# wgn
+
+Name of the weather generator station
+
+The name of the weather generator station is a foreign key referencing the primary key [name](/io-docs/introduction-1/climate/weather-wgn.cli/name-weather_wgn.cli) in [**weather-wgn.cli**](/io-docs/introduction-1/climate/weather-wgn.cli).
+
+
+# pet
+
+Name of the PET station
+
+The name of the temperature station is a foreign key referencing the filenames listed in **pet.cli**.&#x20;
+
+{% hint style="info" %}
+If "sim" is entered instead of a PET station name, the model will generate PET values using the weather generator station specified in column [wgn](/io-docs/introduction-1/climate/weather-sta.cli/wgn).
+{% endhint %}
+
+
+# weather-wgn.cli
+
+This file contains weather generator data to be used for a SWAT+ setup.
+
+
+# name (weather\_wgn.cli)
+
+Name of the weather generator station
+
+The name of the weather generator station is a primary key referenced by [wgn](/io-docs/introduction-1/climate/weather-sta.cli/wgn) in [**weather-sta.cli**](/io-docs/introduction-1/climate/weather-sta.cli).
+
+
+# Basin
+
+General watershed attributes are defined in two basin input files, [**codes.bsn**](/io-docs/introduction-1/basin-1/codes.bsn) and [**parameters.bsn**](/io-docs/introduction-1/basin-1/parameters.bsn). These attributes control a diversity of physical processes at the watershed level. Users can use the default values set by the interfaces or change them to better reflect what is happening in a given watershed.&#x20;
+
+
+# codes.bsn
+
+This file contains control codes for the simulation of basin-level processes.
+
+| Field                                                            | Description                                      | Type    |
+| ---------------------------------------------------------------- | ------------------------------------------------ | ------- |
+
+
+# pet
+
+Potential evapotranspiration (PET) method
+
+
+# parameters.bsn
+
+This file contains basin-level parameters.
+
+
+# surq\_lag
+
+Surface runoff lag coefficient
+
+In large routing units with a time of concentration greater than 1 day, only a portion of the surface runoff will reach the main channel on the day it is generated. SWAT+ incorporates a surface runoff storage feature to lag a portion of the surface runoff release to the main channel.&#x20;
+
+
+
+
+---
+
+[Next Page](https://swatplus.gitbook.io/io-docs/llms-full.txt/1)

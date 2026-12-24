@@ -1,0 +1,122 @@
+> This is part 2 of 3 of the full documentation (pages 19–35 of 47).
+> The content is paginated: fetch every part to see all of it.
+> Previous part: https://swatplus.gitbook.io/io-docs/llms-full.txt
+> Next part: https://swatplus.gitbook.io/io-docs/llms-full.txt/2
+> Page index: https://swatplus.gitbook.io/io-docs/llms.txt
+
+# Routing Units
+
+Routing Units are the spatial units in SWAT+ that allow us to lump outputs and route them to any other spatial object. Routing Units do not have a lot of properties as they mostly serve the purpose of collecting hydrographs. The simulation of the processes generating those hydrographs is controlled by the properties of the individual elements within a routing unit.&#x20;
+
+
+# rout\_unit.ele
+
+This file lists all elements that are part of a Routing Unit.
+
+
+# id (rout\_unit.ele)
+
+ID of the element
+
+The ID of the element is a primary key referenced by [elements](/io-docs/introduction-1/routing-units/untitled-1/elements) in [**rout\_unit.def**](/io-docs/introduction-1/routing-units/untitled-1). All IDs in the **rout\_unit.ele** file must be unique.
+
+
+# name (rout\_uni.ele)
+
+Name of the element
+
+The name of the element is not used by the model.
+
+
+# obj\_typ
+
+Object type of the element
+
+The following object types can be elements in a Routing Unit:
+
+* another rtu
+* hru
+* res
+* aqu
+* sdc
+* rec
+
+
+# frac
+
+Fraction of element in Routing Unit
+
+
+# Hydrologic Response Units
+
+If regular HRUs are used in a SWAT+ setup, there is one main file, [**hru-data.hru**](/io-docs/introduction-1/hydrologic-response-units/hru-data.hru), which references several other files specifying the HRU properties. The properties of HRU-lte objects are defined in [**hru-lte.hru**](/io-docs/introduction-1/hydrologic-response-units/hru-lte.hru).
+
+
+# hru-data.hru
+
+This file contains pointers to several files that specify the HRU properties.
+
+
+# name (hru-data.hru)
+
+Name of the HRU
+
+The SWAT+ Editor assigns a name to every object, which is typically the abbreviation of the object type followed by the object number in QSWAT+. However, the name of the HRU is not used by SWAT+, so the user may change it.
+
+
+# snow\.sno
+
+This file controls the simulation of snowfall and snowmelt processes.
+
+| Field                                                              | Description                                       |  Type  |      Unit     | Default |   Range   |
+| ------------------------------------------------------------------ | ------------------------------------------------- | :----: | :-----------: | :-----: | :-------: |
+
+
+# name (snow\.sno)
+
+Name of the snow record
+
+The name of the snow record is a primary key referenced by [snow](/io-docs/introduction-1/hydrologic-response-units/hru-data.hru/snow) in [**hru-data.hru**](/io-docs/introduction-1/hydrologic-response-units/hru-data.hru).
+
+
+# Soils
+
+The physical soil properties are summarized in the file [**soils.sol**](/io-docs/introduction-1/soils/soils.sol). The physical properties of the soil govern the movement of water and air through the profile and have a major impact on the cycling of water within the HRU.&#x20;
+
+
+# soils.sol
+
+This file contains the physical soil properties.
+
+
+# name (soils.sol)
+
+Name of the soil
+
+The name of the soil is a primary key referenced by [soil](/io-docs/introduction-1/hydrologic-response-units/hru-data.hru/soil) in [**hru-data.hru**](/io-docs/introduction-1/hydrologic-response-units/hru-data.hru).
+
+
+# hyd\_grp
+
+Hydrologic soil group of the soil
+
+
+# management.sch
+
+This file is used to schedule management operations.
+
+Management operations can be scheduled by heat units/dates or by Decision Tables.
+
+
+# name (management.sch)
+
+Name of the management schedule
+
+The name of the management schedule is a primary key referenced by [mgt](/io-docs/introduction-1/landuse-and-management/landuse.lum/mgt) in [**landuse.lum**](/io-docs/introduction-1/landuse-and-management/landuse.lum). All names in the **management.sch** file must be unique.
+
+
+
+
+---
+
+[Next Page](/io-docs/llms-full.txt/2)

@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "swatplus-ai"
+version = "0.1.0"
+description = "SWAT+ai: the AI assistant of SWAT+ Studio (an LLM harness for SWAT+ modelling)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Elzon Rippel" }]
+keywords = ["swat", "swat-plus", "hydrology", "ai", "llm", "rag", "assistant"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Hydrology",
+]
+dependencies = [
+  "pydantic>=2.6",
+  "httpx>=0.27",
+  "rank-bm25>=0.2.2",
+]
+
+[project.optional-dependencies]
+secrets = [
+  "keyring>=24",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.4",
+  "mypy>=1.10",
+  "pre-commit>=3.7",
+  "swatplus-ai[secrets]",
+]
+
+[project.urls]
+Homepage = "https://github.com/ECRIPPEL/swatplus-ai"
+Repository = "https://github.com/ECRIPPEL/swatplus-ai"
+Issues = "https://github.com/ECRIPPEL/swatplus-ai/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swatplus_ai"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+  "E501",   # line-length handled by formatter
+  "RUF002", # allow Greek letters / math symbols in docstrings
+  "RUF003", # allow en-dash / multiplication sign in comments
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["keyring", "keyring.*", "rank_bm25", "rank_bm25.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra --strict-markers --strict-config"
+testpaths = ["tests"]
+asyncio_mode = "auto"
