@@ -6,6 +6,10 @@ SWAT+ai is the AI assistant of [SWAT+ Studio](https://github.com/ECRIPPEL/swatpl
 
 > **Alpha version.** It is developed together with SWAT+ Studio, which is its host.
 
+## How it works
+
+![How SWAT+ai answers a question asked in SWAT+ Studio](docs/images/assistant_flow.png)
+
 ## What it holds
 
 - **Providers** (`swatplus_ai.llm`): Anthropic and OpenAI with an API key, or a ChatGPT Plus or Pro account through OpenAI's sign-in; API keys are kept in the system's credential store, the ChatGPT session encrypted for the user.
